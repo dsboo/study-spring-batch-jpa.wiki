@@ -76,7 +76,9 @@ add.status='OK';
 함수의 length 프로퍼티 : 인자의 갯수를 의미
 
 prototype 프로퍼티 VS [[Prototype]] 프로퍼티(JAVA의 extends 시 부모객체의 멤버변수,메서드)
+
 prototype - 함수가 생성자로 사용될 때 이 함수를 통해 생성된 객체의 프로퍼티(JAVA 에서 자신이 갖고있는 멤버변수, 메서드)
+
 [[Prototype]] - 부모 역할을 하는 프로토타입 객체
 
 함수 VS 메서드
