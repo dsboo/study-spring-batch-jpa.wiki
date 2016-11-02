@@ -60,7 +60,7 @@ C 언어의 경우 {, }으로 묶인 부분이 스코프가 됨
 
 스코프 체인 = 현재 실행 컨텍스트의 변수 객체 + 상위 컨텍스트의 스코프 체인
 
-'''JAVASCRIPT
+```JAVASCRIPT
 
 <script>
 
@@ -84,7 +84,8 @@ objHello.func = userFunc;
 objHello.call();
 </script>
 
-'''
+```
+
 ### 클로저
 
 이미 생명주기가 끝난 외부 함수의 변수를 참조하는 함수
