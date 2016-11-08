@@ -1,6 +1,6 @@
 ## 객체지향 프로그래밍
 
-자바스크립트에서는 클래스 생성다 메서드도 모두 함수로 구현이 가능하다.
+자바스크립트에서는 클래스, 생성자, 메서드도 모두 함수로 구현이 가능하다.
 
 ```JAVASCRIPT
 function Person(arg) {
@@ -104,7 +104,7 @@ console.log(me.getName());
 
 C++, JAVA는 접근제어자를 통해 정보를 은닉하지만, 자바스크립트는 var 키워드를 통해 private와 같은 용도로 사용한다.
 
-```
+```JAVASCRIPT
  var Person = function(arg) { 
         var name = arg ? arg : "zzoon" ;
         
