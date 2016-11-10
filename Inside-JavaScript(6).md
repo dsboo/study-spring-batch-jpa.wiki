@@ -56,10 +56,9 @@ console.log(you.getName());
 ```JAVASCRIPT
 
 function create_object(o){
-    function F(){
-        F.prototype = o; //부모객체를 프로토타입으로 지정함으로써 상속을 구현한다.
-        return new F();
-    }
+    function F(){}
+    F.prototype = o; //부모객체를 프로토타입으로 지정함으로써 상속을 구현한다.
+    return new F();
 }
 
 ```
