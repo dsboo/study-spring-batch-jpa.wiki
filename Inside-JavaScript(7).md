@@ -208,3 +208,45 @@ function jQuery(a,c) {
 }
 
 ```
+
+#### jQuery.find(a, c) 살펴보기
+
+jQuery.find(a, c) 는 c라는 컨텍스트 안에 a라는 DOM 객체가 있는지 찾는 함수이다.
+c가 undefinded이면 - c를 넘겨주지 않으면 - 전역 document에서 검색하게 된다.
+jQuery.find("#myDiv")와 같이 실행하면 반환값은 'myDiv'를 id로 갖는 DOM 객체를 포함한 배열이다.
+
+#### this.get() 메서드 살펴보기
+
+this에 DOM객체를 원소로 추가하고 this를 반환하게 된다.
+
+#### 다시 jQuery("#myDiv") 함수로
+
+ jQuery("#myDiv")는 결국 myDiv가 가르키는 DOM 객체를 포함한  jQuery 객체를 반환한다.
+
+### jQuery("#myDiv").text() 살펴보기
+
+myDiv DOM 객체의 자식 노드만큼 돌면서 해당 자식 NODE의 nodeValue를 연결하여 반환한다.
+
+## jQuery 이벤트 핸들러 분석
+
+```JAVASCRIPT
+
+<!DOCTYPE html>
+<html>
+<head>
+    <script src="jquery.js"></script>
+</head>
+<body>
+<div id="clickDiv">Click Here</div>
+<script>
+    $("clickDiv").click(function() {
+        alert('Mouse Click');
+    });
+</script>
+</body>
+</html>
+
+```
+
+#### .click메서드 정의
+
