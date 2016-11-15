@@ -156,30 +156,42 @@ $("#myDiv")는 jQuery("#myDiv")를 의미한다.
 
 function jQuery(a,c) {
 
-	//
+	//jQuery("#myDiv")코드에서 "#myDiv"는 string형이므로 실행안됨
 	if ( a && a.constructor == Function && jQuery.fn.ready )
 		return jQuery(document).ready(a);
 
-	// Make sure that a selection was provided
+	// "#myDiv"는 null이거나 undefined가 아니므로 shot circuit에 의해 a = "#myDiv"로 저장
 	a = a || jQuery.context || document;
 
-	// Watch for when a jQuery object is passed as the selector
+	// "#myDiv"는 jquery 프로퍼티를 갖고 있지 않으므로 실행되지 않음
+        // a 객체가 jquery 객체인지 확인하는 루틴
 	if ( a.jquery )
 		return $( jQuery.merge( a, [] ) );
 
-	// Watch for when a jQuery object is passed at the context
+	// c는 undefined이므로 실행되지 않음
 	if ( c && c.jquery )
 		return $( c ).find(a);
 	
-	// If the context is global, return a new object
+	// $("#myDiv")는 함수호출 형태이므로 this는 전역객체가 되면서 true이다.
+        // 따라서 new jQuery(a,c);가 실행되고 이때 생성되는 객체는 jQuery()의
+        // 자식 객체가 되면서 jQuery의 메서드를 프로토타입 체이닝으로 접근할 수 있게된다.
+        // 따라서 new jQuery(a,c);가 실행될 때는 this가 전역객체가 아니게되면서 false가 된다.
 	if ( window == this )
 		return new jQuery(a,c);
 
-	// Handle HTML strings
+	// 아래 정규식은 아래와 같은 의미를 갖는다.
+        // 빈 문자열이나 '<' 문자를 제외한 문자나 문자열로 시작하고,
+        // 중간에 태그(<>) 형태의 문자ㅏ 문자열이 있으며,
+        // 빈 문자열이나 '>' 문자를 제외한 문자나 문자열로 끝난다.
+        // "#myDiv" 문자열에서 null을 반환하므로 아래 루틴은 건너뛴다.
 	var m = /^[^<]*(<.+>)[^>]*$/.exec(a);
 	if ( m ) a = jQuery.clean( [ m[1] ] );
 
-	// Watch for when an array is passed in
+	// "#myDiv"는 문자열이므로 length 프로퍼니 존재
+        // nodeType이 정의되어 있지 않음
+        // a[0]는 '#'임
+        // a[0]는 nodeType 프로퍼티가 없으므로 false
+        // 따라서 jQuery.find( a, c )가 실행된다.
 	this.get( a.constructor == Array || a.length && !a.nodeType && a[0] != undefined && a[0].nodeType ?
 		// Assume that it is an array of DOM Elements
 		jQuery.merge( a, [] ) :
