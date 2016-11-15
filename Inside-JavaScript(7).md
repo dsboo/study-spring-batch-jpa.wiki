@@ -27,7 +27,153 @@ function jQuery(a,c) {
 	
 	// If the context is global, return a new object
 	if ( window == this )
-		return new jQuery(a,c); //  jquery() 함수의 가장 중요한 부분으로 jQuery객체를 생성하는 부분이다.
+                //  jquery() 함수의 가장 중요한 부분으로 jQuery객체를 생성하는 부분이다.
+		return new jQuery(a,c); 
+	// Handle HTML strings
+	var m = /^[^<]*(<.+>)[^>]*$/.exec(a);
+	if ( m ) a = jQuery.clean( [ m[1] ] );
+
+	// Watch for when an array is passed in
+	this.get( a.constructor == Array || a.length && !a.nodeType && a[0] != undefined && a[0].nodeType ?
+		// Assume that it is an array of DOM Elements
+		jQuery.merge( a, [] ) :
+
+		// Find the matching elements and save them for later
+		jQuery.find( a, c ) );
+
+  // See if an extra function was provided
+	var fn = arguments[ arguments.length - 1 ];
+	
+	// If so, execute it in context
+	if ( fn && fn.constructor == Function )
+		this.each(fn);
+}
+
+```
+
+```
+
+#### 변수 $를 jQuery() 함수로 매핑
+
+```JAVASCRIPT
+
+//일반적으로 개발자 들이 jQuery를 사용할 때 jQuery()함수를 호출하는 대신
+//$()과 같은 형태로 jQuery의 기능을 호출하는데, 아래와 같이 jQuey함수를
+//$ 변수에 매핑시켯기 때문이다.
+var $ = jQuery;
+
+```
+
+#### jQuery.prototype 객체 변경
+
+jQuery() 함수 정의 후 jquery.protorypr 디폴트 객체를 리터럴 형식의 다른 객체로 변경하고 이 변경된 jQuery의 프로토타입을 jQuery.fn 프로퍼티가 참조하게된다.
+
+이후에 생성된 jQuery 객체 잉ㄴ스턴스는 변경된 프로토타입 객체에 정의된 다양한 메서드를 프로토타입 체이닝으로 사용할 수 있다.
+
+```JAVASCRIPT
+
+jQuery.fn = jQeury.prototype = {
+
+    jquery : "$Rev$",
+    size : function(){
+        return this.length;
+    },
+....
+}
+
+```
+
+#### 객체 확정 - extend() 메서드
+
+```JAVASCRIPT
+
+//첫번째 인자로 전달된 obj객체에 두번째 인자의 모든 프로퍼티를 추가한다.
+//두번째 인자가 null이면 extend함수를 호출한 객체(this)에 obj의 프로퍼티를 복사한다.
+jQuery.extend = jQuery.fn.extend = function(obj,prop) {
+	if ( !prop ) { prop = obj; obj = this; }
+	for ( var i in prop ) obj[i] = prop[i];
+	return obj;
+};
+
+```
+
+```JAVASCRIPT
+
+//아래 코드는 jQuery 라이브러리 내부에서 extend() 함수를 호출한 경우이며
+//아래와 같이 호출하면 jQuery() 함수에 인자로 전달한 리터럴의 프로퍼티가 추가된다.
+jQuery.extend({
+    init: function(){
+        jQuery.initDone = true;
+    }
+....
+},
+
+each: function( obj, fn, args ) {
+    if ( obj.length == undefined )
+        for ( var i in obj )
+            fn.apply( obj[i], args || [i, obj[i]] );
+    else
+        for ( var i = 0; i < obj.length; i++ )
+            fn.apply( obj[i], args || [i, obj[i]] );
+    return obj;
+},
+....
+});
+
+```
+
+```JAVASCRIPT
+//아래와 같이 jQuery.fn.extend() 함수를 호출하면 jQuery() 함수의 프로토타입의
+//기능을 확장하게된다.
+jQuery.fn.extend({
+
+    // We're overriding the old toggle function, so
+    // remember it for later
+    _toggle: jQuery.fn.toggle,
+    toggle: function(a,b) {
+        // If two functions are passed in, we're
+        // toggling on a click
+
+```
+
+#### jQuery 소스 코드의 기본 구성 요소
+
+jQuery 소스 코드는 크게 세 부분으로 구성된다.
+
+- jQuery 함수 객체
+- jQuery.prototype 객체
+- jQuery 객체 인스턴스
+
+### jQuery의 id 셀렉터 동작 분석
+
+jQuery의 가장 기본적인 기능은 HTML 문서에서 원하는 DOM 객체를 선택한 후 해당 객체의 속성을 변경하거나 효과, 이벤트 등을 처리하는 것이다.
+
+#### $("#myDiv") 살펴보기
+
+$("#myDiv")는 jQuery("#myDiv")를 의미한다.
+
+```JAVASCRIPT
+
+function jQuery(a,c) {
+
+	//
+	if ( a && a.constructor == Function && jQuery.fn.ready )
+		return jQuery(document).ready(a);
+
+	// Make sure that a selection was provided
+	a = a || jQuery.context || document;
+
+	// Watch for when a jQuery object is passed as the selector
+	if ( a.jquery )
+		return $( jQuery.merge( a, [] ) );
+
+	// Watch for when a jQuery object is passed at the context
+	if ( c && c.jquery )
+		return $( c ).find(a);
+	
+	// If the context is global, return a new object
+	if ( window == this )
+		return new jQuery(a,c);
 
 	// Handle HTML strings
 	var m = /^[^<]*(<.+>)[^>]*$/.exec(a);
