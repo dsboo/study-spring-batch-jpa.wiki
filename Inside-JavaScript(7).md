@@ -51,12 +51,12 @@ function jQuery(a,c) {
 
 ```
 
-```
 
 #### 변수 $를 jQuery() 함수로 매핑
 
 ```JAVASCRIPT
 
+//$('#myDiv').
 //일반적으로 개발자 들이 jQuery를 사용할 때 jQuery()함수를 호출하는 대신
 //$()과 같은 형태로 jQuery의 기능을 호출하는데, 아래와 같이 jQuey함수를
 //$ 변수에 매핑시켯기 때문이다.
